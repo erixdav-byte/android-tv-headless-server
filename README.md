@@ -24,23 +24,29 @@ Verified hardware identity and confirmed the device is bootloader-locked (requir
 adb shell getprop ro.boot.flash.locked
 adb shell getprop ro.boot.verifiedbootstate
 adb shell getprop ro.product.manufacturer
-
+```
 ### 2. Debloating Non-Essential Services
 Disabled background bloatware (voice assistant, recommendations, Chromecast, Play Store, TTS, and OTA updates):
+```
 adb shell pm disable-user --user 0 com.google.android.katniss
 adb shell pm disable-user --user 0 com.android.vending
 adb shell pm disable-user --user 0 com.google.android.tvrecommendations
 adb shell pm disable-user --user 0 com.google.android.apps.mediashell
 adb shell pm disable-user --user 0 com.google.android.tts
 adb shell pm disable-user --user 0 com.sdt.ota
-
+```
 ### 3. Headless Transition (Termux + SSH)
 Installed Termux (v0.118.3 armeabi-v7a APK) via adb install
-Installed openssh, configured termux-wake-lock to prevent background termination, and enabled SSH access:
+Installed openssh, configured termux-wake-lock to prevent background termination, and enabled SSH access: 
+```
 pkg update && pkg upgrade -y
 pkg install openssh -y
 termux-wake-lock
 passwd
 sshd
+```
 Connected remotely from Windows:
 ssh -p 8022 <user>@<device-ip>
+### Troubleshooting Lessons 
+ABI Mismatch (INSTALL_FAILED_NO_MATCHING_ABIS): Initially attempted to install the arm64-v8a APK. Verified the box runs 32-bit Android (armeabi-v7a) and switched to the matching release. 
+Connection Refused on SSH: Android pauses background apps aggressively; keeping termux-wake-lock active is required for persistent SSH availability. 

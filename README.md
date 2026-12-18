@@ -15,7 +15,7 @@ The goal is to maximize limited hardware resources (~2 GB RAM) on a bootloader-l
 | **Swap Usage** | `415 MB` | **`68 MB`** | **-84% memory pressure** |
 | **Active RAM Used** | `1,598 MB` | **`766 MB`** | **-832 MB freed up** |
 | **UI & Animations** | Full Launcher + GMS | **Disabled (0x scale)** | Zero wasted CPU cycles |
-| **Free Storage** | Bloated | **`22 GB` free (8% used)** | Ready for game servers |
+| **Free Storage** | Bloated | **`22 GB` free (8% used)** | Ready for lightweight services |
 
 ### Quick Visual Breakdown (RAM)
 * **Before:** `████████████████░░░░` **83% Used** (`319 MB` left)

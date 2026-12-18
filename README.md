@@ -15,7 +15,7 @@ The goal is to maximize limited hardware resources (~2 GB RAM) on a bootloader-l
 | **Swap Usage** | `415 MB` | **`68 MB`** | **-84% memory pressure** |
 | **Active RAM Used** | `1,598 MB` | **`766 MB`** | **-832 MB freed up** |
 | **UI & Animations** | Full Launcher + GMS | **Disabled (0x scale)** | Zero wasted CPU cycles |
-| **Free Storage** | Bloated | **`22 GB` free (8% used)** | Ready for lightweight services |
+| **Free Storage** | Bloated | **`22 GB` free (8% used)** | **Ready for lightweight services** |
 
 ### Quick Visual Breakdown (RAM)
 * **Before:** `████████████████░░░░` **83% Used** (`319 MB` left)
@@ -75,44 +75,4 @@ adb shell pm list packages -d -f
 
 2. **Batch uninstall 8 content & gaming apps (`MyStream`, `i24NEWS`, `FreeTV`, `Netflix`, `Prime Video`, `YouTube`, `YouTube Music`, `Google Play Games`):**
 ```powershell
-"com.easternpeak.shopi","tv.accedo.ott.flow.i24news","tv.freetv.androidtv","com.netflix.ninja","com.amazon.amazonvideo.livingroom","com.google.android.youtube.tvmusic","com.google.android.youtube.tv","com.google.android.play.games" | ForEach-Object { adb shell pm uninstall -k --user 0 $_ }
-```
-
-3. **Remove OEM OTA updater (`com.sdt.ota`):**
-```powershell
-adb shell pm uninstall -k --user 0 com.sdt.ota
-```
-
-4. **Recovery command (if needed later):**
-```powershell
-adb shell cmd package install-existing <package_name>
-```
-
----
-
-## Headless Server Setup (Termux + OpenSSH)
-* Installed **Termux** (`v0.118.3` `armeabi-v7a` APK) via `adb install`.
-* Installed `openssh`, `tmux`, `htop`, `curl`, and `wget`.
-* Enabled wake lock and SSH server inside Termux:
-```bash
-pkg update && pkg upgrade -y
-pkg install openssh tmux htop curl wget -y
-termux-wake-lock
-passwd
-sshd
-```
-* Remote login from Windows:
-```cmd
-ssh -p 8022 u0_a112@<device-ip>
-```
-
----
-
-## Troubleshooting Lessons Learned
-* **ABI Mismatch (`INSTALL_FAILED_NO_MATCHING_ABIS`):** Initially attempted to install the `arm64-v8a` APK. Verified via `getprop ro.product.cpu.abi` that the OS runs 32-bit `armeabi-v7a` and switched to the matching release.
-* **Connection Refused on SSH:** Android aggressively pauses background apps. Launching Termux via `adb shell monkey -p com.termux 1` and keeping `termux-wake-lock` active is required for persistent SSH access.
-* **Reclaimable RAM vs. Free RAM:** While ADB's older `free -m` output shows ~529 MB strictly free, Termux's modern `free -m` reveals **1,035 MB `available`** (including 610 MB in reclaimable `buff/cache`), which easily supports a lightweight PaperMC Minecraft server (`-Xms384M -Xmx640M`).
-
-## Next Steps
-* Deploy **PaperMC** Minecraft server inside `tmux` with `-Xms384M -Xmx640M`.
-* Document server performance, TPS, and temperature monitoring.
+"com.easternpeak.shopi","tv.accedo.ott.flow.i24news","tv.freetv.androidtv","com.netflix.ninja","com.amazon.amazonvideo.livingroom","com.google.android.youtube.tvmusic","com.google.android.youtube.tv","com.google.
